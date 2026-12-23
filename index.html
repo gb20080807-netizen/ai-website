@@ -3,94 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aura Coffee 現代手沖咖啡館</title>
+  <title>Aura Coffee 手沖咖啡</title>
   <script src="https://tailwindcss.com"></script>
 </head>
 <body class="bg-stone-50 text-stone-800 font-sans">
-  <!-- 導覽列 -->
-  <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-10 border-b border-stone-200 px-6 py-4 flex justify-between items-center">
+  <nav class="bg-white/90 sticky top-0 border-b border-stone-200 px-6 py-4 flex justify-between items-center">
     <span class="text-xl font-bold tracking-wider text-amber-900">AURA COFFEE</span>
-    <span id="live-clock" class="text-sm text-stone-500 font-mono">載入時間中...</span>
+    <span id="clock" class="text-sm text-stone-500 font-mono">同步中...</span>
   </nav>
 
-  <!-- 主視覺區 -->
-  <header class="max-w-4xl mx-auto px-6 py-16 text-center">
-    <p class="text-amber-700 text-sm font-semibold tracking-widest uppercase mb-2">AI-Crafted Specialty Coffee</p>
-    <h1 class="text-4xl md:text-5xl font-bold text-stone-900 mb-4">每一杯，都是時間與溫度的萃取</h1>
-    <p class="text-stone-600 max-w-xl mx-auto mb-8">結合精品單品豆與智能溫控沖煮，為你的日常帶來片刻寧靜。</p>
+  <header class="max-w-4xl mx-auto px-6 py-14 text-center">
+    <p class="text-amber-700 text-xs font-bold tracking-widest uppercase mb-2">Specialty Coffee</p>
+    <h1 class="text-4xl font-bold text-stone-900 mb-3">萃取日常的靜謐風味</h1>
+    <p class="text-stone-600 mb-8">嚴選單品咖啡豆與精準溫控，呈現純粹香氣。</p>
     
-    <!-- 自動更新區塊：即時天氣與每日一句 -->
     <div class="grid md:grid-cols-2 gap-4 text-left bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
-      <div class="p-4 bg-amber-50/60 rounded-xl">
-        <div class="text-xs font-bold text-amber-800 uppercase mb-1">⛅ 台北即時天氣（自動更新）</div>
-        <div id="weather-info" class="text-lg font-semibold text-stone-800">正在同步最新氣象資料...</div>
+      <div class="p-4 bg-amber-50 rounded-xl">
+        <div class="text-xs font-bold text-amber-800 mb-1">⛅ 台北即時氣象</div>
+        <div id="weather" class="text-base font-semibold">讀取氣象中...</div>
       </div>
       <div class="p-4 bg-stone-100 rounded-xl">
-        <div class="text-xs font-bold text-stone-600 uppercase mb-1">💡 每日咖啡靈感語錄（自動更新）</div>
-        <div id="quote-info" class="text-sm italic text-stone-700">正在載入今日語錄...</div>
+        <div class="text-xs font-bold text-stone-600 mb-1">💡 今日靈感短句</div>
+        <div id="quote" class="text-sm italic text-stone-700">讀取短句中...</div>
       </div>
     </div>
   </header>
 
-  <!-- 菜單區塊 -->
-  <section class="max-w-4xl mx-auto px-6 py-10">
-    <h2 class="text-2xl font-bold mb-6 border-l-4 border-amber-700 pl-3">精選飲品與甜點</h2>
-    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
-      <div class="bg-white p-5 rounded-xl border border-stone-200 hover:shadow-md transition">
-        <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded">手沖單品</span>
-        <h3 class="text-lg font-bold mt-2">衣索比亞 耶加雪菲</h3>
-        <p class="text-sm text-stone-500 mt-1">茉莉花香、檸檬柑橘調性，口感清澈明亮。</p>
+  <section class="max-w-4xl mx-auto px-6 py-8">
+    <h2 class="text-xl font-bold mb-6 border-l-4 border-amber-700 pl-3">人氣推薦</h2>
+    <div class="grid sm:grid-cols-3 gap-5">
+      <div class="bg-white p-5 rounded-xl border border-stone-200">
+        <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded">單品手沖</span>
+        <h3 class="text-lg font-bold mt-2">耶加雪菲 水洗</h3>
+        <p class="text-sm text-stone-500 mt-1">白花與清新柑橘酸質，尾韻甘甜。</p>
         <p class="text-amber-900 font-bold mt-3">NT$ 160</p>
       </div>
-      <div class="bg-white p-5 rounded-xl border border-stone-200 hover:shadow-md transition">
-        <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded">義式特調</span>
-        <h3 class="text-lg font-bold mt-2">海鹽焦糖燕麥拿鐵</h3>
-        <p class="text-sm text-stone-500 mt-1">中深焙堅果香氣融合植物奶，微鹹順口。</p>
+      <div class="bg-white p-5 rounded-xl border border-stone-200">
+        <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded">經典拿鐵</span>
+        <h3 class="text-lg font-bold mt-2">黑糖燕麥拿鐵</h3>
+        <p class="text-sm text-stone-500 mt-1">香濃濃縮搭配炙燒黑糖與燕麥奶。</p>
         <p class="text-amber-900 font-bold mt-3">NT$ 150</p>
       </div>
-      <div class="bg-white p-5 rounded-xl border border-stone-200 hover:shadow-md transition">
-        <span class="text-xs bg-stone-200 text-stone-700 px-2 py-1 rounded">手作甜點</span>
-        <h3 class="text-lg font-bold mt-2">大人味焦香巴斯克</h3>
-        <p class="text-sm text-stone-500 mt-1">半熟流心乳酪搭配微苦焦糖外層。</p>
-        <p class="text-amber-900 font-bold mt-3">NT$ 140</p>
+      <div class="bg-white p-5 rounded-xl border border-stone-200">
+        <span class="text-xs bg-stone-200 text-stone-700 px-2 py-1 rounded">每日甜點</span>
+        <h3 class="text-lg font-bold mt-2">經典肉桂捲</h3>
+        <p class="text-sm text-stone-500 mt-1">手工揉製麵團搭配濃郁錫蘭肉桂醬。</p>
+        <p class="text-amber-900 font-bold mt-3">NT$ 130</p>
       </div>
     </div>
   </section>
 
-  <footer class="text-center text-xs text-stone-400 py-8 border-t border-stone-200 mt-12">
-    <p>網站最後建置與資料同步時間：<span id="update-time"></span> | Deployed on GitHub Pages</p>
+  <footer class="text-center text-xs text-stone-400 py-8 border-t border-stone-200 mt-10">
+    <p>同步日期：<span id="sync-date"></span> | GitHub Pages 自動部署</p>
   </footer>
 
-  <!-- 自動抓取即時資料腳本 -->
   <script>
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('live-clock').textContent = now.toLocaleString('zh-TW');
-    }
+    const updateClock = () => {
+      document.getElementById('clock').textContent = new Date().toLocaleString('zh-TW');
+    };
     setInterval(updateClock, 1000);
     updateClock();
-    document.getElementById('update-time').textContent = new Date().toLocaleDateString('zh-TW');
+    document.getElementById('sync-date').textContent = new Date().toLocaleDateString('zh-TW');
 
     fetch('https://open-meteo.com')
-      .then(res => res.json())
-      .then(data => {
-        const temp = data.current_weather.temperature;
-        const wind = data.current_weather.windspeed;
-        const recommend = temp < 22 ? '微涼天氣，推薦點一杯熱手沖！' : '溫暖天氣，來杯冰釀咖啡最消暑！';
-        document.getElementById('weather-info').textContent = `目前氣溫 ${temp}°C（風速 ${wind} km/h）— ${recommend}`;
+      .then(r => r.json())
+      .then(d => {
+        const t = d.current_weather.temperature;
+        const msg = t < 22 ? '適合來杯熱手沖暖暖身' : '適合來杯冰釀咖啡';
+        document.getElementById('weather').textContent = `台北目前 ${t}°C — ${msg}`;
       })
       .catch(() => {
-        document.getElementById('weather-info').textContent = '目前氣溫 22°C — 適合來杯手沖咖啡！';
+        document.getElementById('weather').textContent = '台北目前 20°C — 適合來杯熱手沖';
       });
 
     fetch('https://dummyjson.com')
-      .then(res => res.json())
-      .then(data => {
-        document.getElementById('quote-info').textContent = `"${data.quote}" — ${data.author}`;
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('quote').textContent = `"${d.quote}" — ${d.author}`;
       })
       .catch(() => {
-        document.getElementById('quote-info').textContent = '"Life happens, coffee helps."';
+        document.getElementById('quote').textContent = '"Coffee is always a good idea."';
       });
   </script>
 </body>
 </html>
+

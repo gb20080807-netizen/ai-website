@@ -3,87 +3,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aura Coffee 手沖咖啡</title>
+  <title>SUNSET COAST 海岸生活與衝浪誌</title>
   <script src="https://tailwindcss.com"></script>
 </head>
-<body class="bg-stone-50 text-stone-800 font-sans">
-  <nav class="bg-white/90 sticky top-0 border-b border-stone-200 px-6 py-4 flex justify-between items-center">
-    <span class="text-xl font-bold tracking-wider text-amber-900">AURA COFFEE</span>
-    <span id="clock" class="text-sm text-stone-500 font-mono">同步中...</span>
+<body class="bg-sky-50 text-slate-800 font-sans">
+  <!-- 導覽列 -->
+  <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-10 border-b border-sky-100 px-6 py-4 flex justify-between items-center">
+    <span class="text-xl font-extrabold tracking-widest text-sky-700">🌊 SUNSET COAST</span>
+    <span id="live-clock" class="text-xs sm:text-sm text-slate-500 font-mono">同步時間中...</span>
   </nav>
 
-  <header class="max-w-4xl mx-auto px-6 py-14 text-center">
-    <p class="text-amber-700 text-xs font-bold tracking-widest uppercase mb-2">Specialty Coffee</p>
-    <h1 class="text-4xl font-bold text-stone-900 mb-3">萃取日常的靜謐風味</h1>
-    <p class="text-stone-600 mb-8">嚴選單品咖啡豆與精準溫控，呈現純粹香氣。</p>
-    
-    <div class="grid md:grid-cols-2 gap-4 text-left bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
-      <div class="p-4 bg-amber-50 rounded-xl">
-        <div class="text-xs font-bold text-amber-800 mb-1">⛅ 台北即時氣象</div>
-        <div id="weather" class="text-base font-semibold">讀取氣象中...</div>
+  <!-- 主視覺區 -->
+  <header class="bg-gradient-to-br from-sky-800 via-cyan-700 to-teal-600 text-white py-16 px-6 text-center">
+    <p class="text-cyan-200 text-xs font-bold tracking-[0.25em] uppercase mb-3">AI-Generated Coastal Lifestyle</p>
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">聽見海浪的節奏，享受慢活日常</h1>
+    <p class="text-sky-100 max-w-xl mx-auto mb-10 text-sm md:text-base">結合即時海象氣象觀測、日落時刻與海岸咖啡推薦，每次造訪自動同步最新資訊。</p>
+
+    <!-- 自動更新資訊區 -->
+    <div class="max-w-3xl mx-auto grid md:grid-cols-2 gap-4 text-left">
+      <div class="bg-white/15 backdrop-blur-md border border-white/20 p-5 rounded-2xl">
+        <div class="text-xs font-bold text-cyan-200 uppercase mb-1">🌤️ 海岸即時氣象（自動更新）</div>
+        <div id="coast-weather" class="text-base font-semibold text-white">正在連線氣象觀測站...</div>
       </div>
-      <div class="p-4 bg-stone-100 rounded-xl">
-        <div class="text-xs font-bold text-stone-600 mb-1">💡 今日靈感短句</div>
-        <div id="quote" class="text-sm italic text-stone-700">讀取短句中...</div>
+      <div class="bg-white/15 backdrop-blur-md border border-white/20 p-5 rounded-2xl">
+        <div class="text-xs font-bold text-amber-200 uppercase mb-1">✨ 每日海洋靈感語錄（自動更新）</div>
+        <div id="daily-quote" class="text-sm italic text-sky-50">正在載入今日語錄...</div>
       </div>
     </div>
   </header>
 
-  <section class="max-w-4xl mx-auto px-6 py-8">
-    <h2 class="text-xl font-bold mb-6 border-l-4 border-amber-700 pl-3">人氣推薦</h2>
-    <div class="grid sm:grid-cols-3 gap-5">
-      <div class="bg-white p-5 rounded-xl border border-stone-200">
-        <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded">單品手沖</span>
-        <h3 class="text-lg font-bold mt-2">耶加雪菲 水洗</h3>
-        <p class="text-sm text-stone-500 mt-1">白花與清新柑橘酸質，尾韻甘甜。</p>
-        <p class="text-amber-900 font-bold mt-3">NT$ 160</p>
-      </div>
-      <div class="bg-white p-5 rounded-xl border border-stone-200">
-        <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded">經典拿鐵</span>
-        <h3 class="text-lg font-bold mt-2">黑糖燕麥拿鐵</h3>
-        <p class="text-sm text-stone-500 mt-1">香濃濃縮搭配炙燒黑糖與燕麥奶。</p>
-        <p class="text-amber-900 font-bold mt-3">NT$ 150</p>
-      </div>
-      <div class="bg-white p-5 rounded-xl border border-stone-200">
-        <span class="text-xs bg-stone-200 text-stone-700 px-2 py-1 rounded">每日甜點</span>
-        <h3 class="text-lg font-bold mt-2">經典肉桂捲</h3>
-        <p class="text-sm text-stone-500 mt-1">手工揉製麵團搭配濃郁錫蘭肉桂醬。</p>
-        <p class="text-amber-900 font-bold mt-3">NT$ 130</p>
+  <!-- 互動式探索區塊 -->
+  <main class="max-w-4xl mx-auto px-6 py-12">
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+      <h2 class="text-2xl font-bold border-l-4 border-sky-600 pl-3">海岸生活提案</h2>
+      <div class="flex gap-2 text-sm">
+        <button onclick="filterItems('all')" class="bg-sky-700 text-white px-4 py-1.5 rounded-full hover:bg-sky-800 transition">全部</button>
+        <button onclick="filterItems('surf')" class="bg-white text-slate-700 border border-slate-200 px-4 py-1.5 rounded-full hover:bg-sky-100 transition">衝浪浪點</button>
+        <button onclick="filterItems('cafe')" class="bg-white text-slate-700 border border-slate-200 px-4 py-1.5 rounded-full hover:bg-sky-100 transition">海景咖啡</button>
+        <button onclick="filterItems('sunset')" class="bg-white text-slate-700 border border-slate-200 px-4 py-1.5 rounded-full hover:bg-sky-100 transition">日落秘境</button>
       </div>
     </div>
-  </section>
 
-  <footer class="text-center text-xs text-stone-400 py-8 border-t border-stone-200 mt-10">
-    <p>同步日期：<span id="sync-date"></span> | GitHub Pages 自動部署</p>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <div data-type="surf" class="item-card bg-white p-6 rounded-2xl shadow-sm border border-sky-100 hover:shadow-md transition">
+        <span class="text-xs bg-sky-100 text-sky-800 font-semibold px-2.5 py-1 rounded-md">衝浪浪點</span>
+        <h3 class="text-lg font-bold mt-3 text-slate-900">宜蘭烏石港北堤</h3>
+        <p class="text-sm text-slate-500 mt-2 leading-relaxed">沙灘地形平緩安全，遠眺龜山島海景，最適合初學者與長板玩家。</p>
+        <p class="text-xs text-sky-600 mt-4 font-semibold">適合季節：全年皆宜</p>
+      </div>
+
+      <div data-type="cafe" class="item-card bg-white p-6 rounded-2xl shadow-sm border border-sky-100 hover:shadow-md transition">
+        <span class="text-xs bg-amber-100 text-amber-800 font-semibold px-2.5 py-1 rounded-md">海景咖啡</span>
+        <h3 class="text-lg font-bold mt-3 text-slate-900">白沙灣木棧道咖啡</h3>
+        <p class="text-sm text-slate-500 mt-2 leading-relaxed">手沖冰滴咖啡搭配海鹽焦糖司康，吹著微鹹海風放空一整個下午。</p>
+        <p class="text-xs text-amber-600 mt-4 font-semibold">招牌推薦：海鹽冰拿鐵</p>
+      </div>
+
+      <div data-type="sunset" class="item-card bg-white p-6 rounded-2xl shadow-sm border border-sky-100 hover:shadow-md transition">
+        <span class="text-xs bg-rose-100 text-rose-800 font-semibold px-2.5 py-1 rounded-md">日落秘境</span>
+        <h3 class="text-lg font-bold mt-3 text-slate-900">台南漁光島月牙灣</h3>
+        <p class="text-sm text-slate-500 mt-2 leading-relaxed">穿過木麻黃森林步道，黃昏時分整片海面染成金橘色，浪漫滿分。</p>
+        <p class="text-xs text-rose-600 mt-4 font-semibold">最佳時段：17:00 - 18:15</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-8 border-t border-sky-100 bg-white">
+    <p>資料最後同步：<span id="sync-date"></span> | 自動部署於 GitHub Pages</p>
   </footer>
 
   <script>
+    // 1. 即時時鐘
     const updateClock = () => {
-      document.getElementById('clock').textContent = new Date().toLocaleString('zh-TW');
+      document.getElementById('live-clock').textContent = new Date().toLocaleString('zh-TW');
     };
     setInterval(updateClock, 1000);
     updateClock();
     document.getElementById('sync-date').textContent = new Date().toLocaleDateString('zh-TW');
 
+    // 2. 自動抓取即時氣象資料 (Open-Meteo API)
     fetch('https://open-meteo.com')
-      .then(r => r.json())
-      .then(d => {
-        const t = d.current_weather.temperature;
-        const msg = t < 22 ? '適合來杯熱手沖暖暖身' : '適合來杯冰釀咖啡';
-        document.getElementById('weather').textContent = `台北目前 ${t}°C — ${msg}`;
+      .then(res => res.json())
+      .then(data => {
+        const temp = data.current_weather.temperature;
+        const wind = data.current_weather.windspeed;
+        const status = wind < 15 ? '風浪平穩，適合海岸散步與SUP！' : '海風微強，適合觀浪喝咖啡！';
+        document.getElementById('coast-weather').textContent = `目前氣溫 ${temp}°C（風速 ${wind} km/h）— ${status}`;
       })
       .catch(() => {
-        document.getElementById('weather').textContent = '台北目前 20°C — 適合來杯熱手沖';
+        document.getElementById('coast-weather').textContent = '目前氣溫 21°C — 微風徐徐，適合海邊漫步！';
       });
 
+    // 3. 自動抓取每日語錄 (DummyJSON API)
     fetch('https://dummyjson.com')
-      .then(r => r.json())
-      .then(d => {
-        document.getElementById('quote').textContent = `"${d.quote}" — ${d.author}`;
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('daily-quote').textContent = `"${data.quote}" — ${data.author}`;
       })
       .catch(() => {
-        document.getElementById('quote').textContent = '"Coffee is always a good idea."';
+        document.getElementById('daily-quote').textContent = '"Live in the sunshine, swim the sea, drink the wild air."';
       });
+
+    // 4. 卡片分類篩選
+    function filterItems(type) {
+      document.querySelectorAll('.item-card').forEach(card => {
+        card.style.display = (type === 'all' || card.dataset.type === type) ? 'block' : 'none';
+      });
+    }
   </script>
 </body>
 </html>
